@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Mr. Sandwich – Malviya Nagar, Jaipur</title>
+  <meta name="description" content="Contact Mr. Sandwich in Malviya Nagar, Jaipur: Shop No-5, A-420, Near Satkar Shopping Centre. Call or WhatsApp +91 94686 96854, email rohanmrsandwich@gmail.com. Open 11 AM – 11 PM." />
+  <meta property="og:title" content="Contact Us | Mr. Sandwich – Malviya Nagar, Jaipur" />
+  <meta property="og:description" content="Reach Mr. Sandwich in Malviya Nagar, Jaipur by phone, WhatsApp, email, or visit us near Satkar Shopping Centre." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" style="color:#E7BA8D;">Get in Touch</span>
+        <h1>Contact Mr. Sandwich</h1>
+        <p>
+          Have a question about bulk party orders, group table bookings, or today's specials? Reach out directly by phone, WhatsApp, or our enquiry form.
+        </p>
+      </div>
+    </section>
+
+    <section class="section bg-cream" style="padding-top:44px;">
+      <div class="container visit-grid">
+        <!-- Column 1: Contact Details & Map -->
+        <div style="display:flex; flex-direction:column; gap:24px;">
+          <div class="visit-card" style="height:auto;">
+            <div>
+              <h2 style="font-size:1.7rem;">Mr. Sandwich, Malviya Nagar Jaipur</h2>
+              <p style="font-size:0.88rem; color:var(--caramel-dark); font-weight:600; margin:4px 0 0;">(A franchisee of Mr Sandwich- Pune)</p>
+              <div class="info-list">
+                <div class="info-row">
+                  <div class="info-icon">📍</div>
+                  <div>
+                    <strong>Address</strong>
+                    <div id="ct-address" style="font-size:0.92rem; color:var(--text-muted);"></div>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <div class="info-icon">📞</div>
+                  <div>
+                    <strong>Phone / WhatsApp</strong>
+                    <div><a id="ct-phone" href="tel:+919468696854" style="font-weight:600; color:var(--coffee);"></a></div>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <div class="info-icon">✉️</div>
+                  <div>
+                    <strong>Email</strong>
+                    <div><a id="ct-email" href="mailto:rohanmrsandwich@gmail.com" style="font-weight:600; color:var(--coffee);"></a></div>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <div class="info-icon">🕒</div>
+                  <div>
+                    <strong>Opening Hours</strong>
+                    <div id="ct-hours" style="font-size:0.92rem; color:var(--text-muted);"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a id="ct-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Chat on WhatsApp</a>
+              <a id="ct-dir-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Get Directions</a>
+              <a id="ct-ig-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Instagram</a>
+              <a id="ct-fb-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Facebook</a>
+            </div>
+          </div>
+
+          <div class="map-frame-wrap">
+            <iframe
+              title="Mr. Sandwich Malviya Nagar Jaipur Map"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=A-420%20Satkar%20Shopping%20Centre%20Malviya%20Nagar%20Jaipur%20302017&t=&z=16&ie=UTF8&iwloc=&output=embed">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Column 2: Contact Enquiry Form -->
+        <div class="form-card" style="align-self:start;">
+          <h2 style="font-size:1.7rem; margin-bottom:6px;">Send an Enquiry</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin:0 0 20px;">
+            Fill out the form below for party orders, feedback, or café enquiries.
+          </p>
+
+          <div id="contact-feedback"></div>
+
+          <form id="contact-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="ct-form-name" class="form-label">Your Name *</label>
+                <input type="text" id="ct-form-name" class="input" required placeholder="Full name" />
+                <span class="form-error" id="ct-err-name"></span>
+              </div>
+              <div class="form-group">
+                <label for="ct-form-phone" class="form-label">Mobile / WhatsApp *</label>
+                <input type="tel" id="ct-form-phone" class="input" required placeholder="10-digit number" />
+                <span class="form-error" id="ct-err-phone"></span>
+              </div>
+              <div class="form-group">
+                <label for="ct-form-email" class="form-label">Email (Optional)</label>
+                <input type="email" id="ct-form-email" class="input" placeholder="you@example.com" />
+              </div>
+              <div class="form-group full">
+                <label for="ct-form-subject" class="form-label">Enquiry Type</label>
+                <select id="ct-form-subject" class="select">
+                  <option value="General Enquiry">General Enquiry</option>
+                  <option value="Party / Group Order">Party / Group Order</option>
+                  <option value="Table Reservation Query">Table Reservation Query</option>
+                  <option value="Feedback">Feedback</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="ct-form-msg" class="form-label">Message *</label>
+                <textarea id="ct-form-msg" class="textarea" rows="4" required placeholder="How can we help you today?"></textarea>
+                <span class="form-error" id="ct-err-msg"></span>
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn btn-primary" style="width:100%;">Submit Enquiry</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const Store = window.MrSandwichStore;
+      const esc = Store.escapeHtml;
+      const settings = Store.getSettings();
+
+      document.getElementById("ct-address").textContent = settings.address;
+      const phoneEl = document.getElementById("ct-phone");
+      phoneEl.textContent = settings.displayPhone;
+      phoneEl.href = "tel:+91" + settings.phone;
+
+      const emailEl = document.getElementById("ct-email");
+      emailEl.textContent = settings.email;
+      emailEl.href = "mailto:" + settings.email;
+
+      document.getElementById("ct-hours").textContent = settings.openingHoursDetail;
+      document.getElementById("ct-wa-btn").href = Store.buildWhatsAppUrl(
+        "Hi Mr. Sandwich Malviya Nagar! I have a question."
+      );
+      document.getElementById("ct-dir-btn").href = settings.mapsDirectionsUrl;
+      document.getElementById("ct-ig-btn").href = settings.instagramUrl;
+      document.getElementById("ct-fb-btn").href = settings.facebookUrl;
+
+      const form = document.getElementById("contact-form");
+      const feedback = document.getElementById("contact-feedback");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        ["ct-err-name", "ct-err-phone", "ct-err-msg"].forEach(
+          (id) => (document.getElementById(id).textContent = "")
+        );
+
+        const name = document.getElementById("ct-form-name").value.trim();
+        const phone = document.getElementById("ct-form-phone").value.trim();
+        const email = document.getElementById("ct-form-email").value.trim();
+        const subject = document.getElementById("ct-form-subject").value;
+        const message = document.getElementById("ct-form-msg").value.trim();
+
+        let ok = true;
+        if (name.length < 2) {
+          document.getElementById("ct-err-name").textContent = "Please enter your name.";
+          ok = false;
+        }
+        if (phone.replace(/\D/g, "").length < 10) {
+          document.getElementById("ct-err-phone").textContent =
+            "Please enter a valid 10-digit number.";
+          ok = false;
+        }
+        if (message.length < 5) {
+          document.getElementById("ct-err-msg").textContent =
+            "Please enter your message.";
+          ok = false;
+        }
+        if (!ok) return;
+
+        const saved = await Store.createEnquiry({
+          name,
+          phone,
+          email,
+          subject,
+          message,
+        });
+
+        const waForward = Store.buildWhatsAppUrl(
+          `Hello Mr. Sandwich!\n*${saved.subject}*\nName: ${saved.name}\nPhone: ${saved.phone}\nMessage: ${saved.message}`
+        );
+
+        feedback.innerHTML = `
+          <div class="alert alert-success">
+            <strong>Thank you, ${esc(saved.name)}!</strong> Your message has been saved.
+            <div style="margin-top:10px;">
+              <a href="${esc(
+                waForward
+              )}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Also Send via WhatsApp</a>
+            </div>
+          </div>
+        `;
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>

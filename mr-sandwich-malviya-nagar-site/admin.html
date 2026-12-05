@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Owner Admin &amp; CMS | Mr. Sandwich – Malviya Nagar, Jaipur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero" style="padding:44px 0 38px;">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+        <div>
+          <span class="eyebrow" style="color:#E7BA8D;">Content Management System</span>
+          <h1>Mr. Sandwich Owner Portal</h1>
+          <p>Manage menu items, prices, availability, table reservations, opening hours &amp; promo banners.</p>
+        </div>
+        <button type="button" id="admin-logout-btn" class="btn btn-outline-light btn-sm" style="display:none;">Sign Out</button>
+      </div>
+    </section>
+
+    <section class="section bg-cream" style="padding-top:36px;">
+      <div class="container">
+        <!-- Login Gate -->
+        <div id="admin-login-box" class="form-card" style="max-width:460px; margin:0 auto;">
+          <h2 style="font-size:1.6rem; margin-bottom:8px;">Owner Authentication</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">
+            Enter your café admin passcode to unlock menu, reservation, and website settings.
+          </p>
+          <div id="login-err"></div>
+          <form id="admin-login-form">
+            <div class="form-group" style="margin-bottom:16px;">
+              <label for="admin-pass-input" class="form-label">Admin Passcode</label>
+              <input type="password" id="admin-pass-input" class="input" required placeholder="Enter passcode" />
+              <span class="form-hint">Default owner passcode: <code>mrsandwich302017</code> (change inside Settings).</span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Admin Panel</button>
+          </form>
+        </div>
+
+        <!-- Admin Workspace -->
+        <div id="admin-workspace" style="display:none;">
+          <div class="admin-tabs">
+            <button type="button" class="filter-pill active" data-tab="menu">Menu Manager</button>
+            <button type="button" class="filter-pill" data-tab="bookings">Table Bookings &amp; Slots</button>
+            <button type="button" class="filter-pill" data-tab="settings">Café Settings &amp; Promo</button>
+            <button type="button" class="filter-pill" data-tab="enquiries">Contact Enquiries</button>
+            <button type="button" class="filter-pill" data-tab="sync">Supabase &amp; Backup</button>
+          </div>
+
+          <!-- TAB 1: MENU MANAGER -->
+          <div id="tab-menu" class="admin-panel">
+            <div class="form-card" style="margin-bottom:24px;">
+              <h3 id="menu-form-heading" style="font-size:1.4rem; margin-bottom:14px;">Add / Edit Menu Item</h3>
+              <form id="admin-menu-form">
+                <input type="hidden" id="am-id" value="" />
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="am-name">Product Name *</label>
+                    <input type="text" id="am-name" class="input" required placeholder="e.g., Paneer Cheese Sub Sandwich" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="am-cat">Category *</label>
+                    <select id="am-cat" class="select" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="am-sub">Sub-Section</label>
+                    <input type="text" id="am-sub" class="input" placeholder="e.g., Sub Sandwich, Pizza, Cold Coffee" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="am-price">Price (₹) *</label>
+                    <input type="number" id="am-price" class="input" min="1" required placeholder="130" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="am-price2">Secondary Price (₹ Optional)</label>
+                    <input type="number" id="am-price2" class="input" min="0" placeholder="Leave blank for single price" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="am-pricelabel">Variant Labels (if dual price)</label>
+                    <input type="text" id="am-pricelabel" class="input" placeholder="e.g., Aloo Patty / Veggie Patty" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="am-image">Image Path or URL</label>
+                    <input type="text" id="am-image" class="input" value="assets/images/subs/sub-1.jpg" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="am-upload">Or Upload Photo</label>
+                    <input type="file" id="am-upload" accept="image/*" class="input" style="padding:8px;" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="am-desc">Short Description</label>
+                    <textarea id="am-desc" class="textarea" rows="2" placeholder="Ingredients &amp; serving note"></textarea>
+                  </div>
+                  <div class="form-group full" style="flex-direction:row; gap:20px; align-items:center; flex-wrap:wrap;">
+                    <label style="display:inline-flex; gap:8px; align-items:center; cursor:pointer;">
+                      <input type="checkbox" id="am-avail" checked /> <strong>Available Today</strong>
+                    </label>
+                    <label style="display:inline-flex; gap:8px; align-items:center; cursor:pointer;">
+                      <input type="checkbox" id="am-best" /> <strong>Bestseller Badge</strong>
+                    </label>
+                  </div>
+                  <div class="form-group full" style="flex-direction:row; gap:10px;">
+                    <button type="submit" class="btn btn-primary btn-sm">Save Menu Item</button>
+                    <button type="button" id="am-reset-form" class="btn btn-outline btn-sm">Clear Form</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <div class="menu-controls" style="margin-bottom:16px;">
+              <div class="menu-search-row" style="margin-bottom:0;">
+                <input type="search" id="admin-menu-search" class="input" placeholder="Filter menu items by name or category..." style="max-width:420px;" />
+                <span id="admin-menu-count" style="font-weight:600; color:var(--text-muted);"></span>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-menu-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 2: TABLE BOOKINGS & AVAILABILITY -->
+          <div id="tab-bookings" class="admin-panel" style="display:none;">
+            <div class="form-card" style="margin-bottom:24px;">
+              <h3 style="font-size:1.35rem; margin-bottom:12px;">Slot &amp; Date Availability Controls</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="avail-date-input">Block Specific Date</label>
+                  <div style="display:flex; gap:8px;">
+                    <input type="date" id="avail-date-input" class="input" />
+                    <button type="button" id="add-unavail-date" class="btn btn-primary btn-sm">Block Date</button>
+                  </div>
+                  <div id="unavail-dates-list" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Disable Specific Time Slots</label>
+                  <div style="display:flex; gap:8px;">
+                    <input type="text" id="avail-slot-input" class="input" placeholder="e.g., 7:00 PM" />
+                    <button type="button" id="add-disabled-slot" class="btn btn-primary btn-sm">Disable Slot</button>
+                  </div>
+                  <div id="disabled-slots-list" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ref</th>
+                    <th>Guest</th>
+                    <th>Date &amp; Time</th>
+                    <th>Party</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-bookings-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: SETTINGS & PROMO -->
+          <div id="tab-settings" class="admin-panel" style="display:none;">
+            <div class="form-card">
+              <h3 style="font-size:1.4rem; margin-bottom:16px;">Café Details, Hours &amp; Promotional Banner</h3>
+              <div id="settings-saved-msg"></div>
+              <form id="admin-settings-form">
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label class="form-label" for="as-address">Full Café Address</label>
+                    <input type="text" id="as-address" class="input" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="as-phone">Phone / WhatsApp (10 digits)</label>
+                    <input type="text" id="as-phone" class="input" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="as-email">Email Address</label>
+                    <input type="email" id="as-email" class="input" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="as-hours-text">Opening Hours Label</label>
+                    <input type="text" id="as-hours-text" class="input" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="as-open-hr">Opening Hour (24h, e.g., 11)</label>
+                    <input type="number" id="as-open-hr" class="input" min="0" max="23" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="as-close-hr">Closing Hour (24h, e.g., 23)</label>
+                    <input type="number" id="as-close-hr" class="input" min="1" max="24" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="as-new-pass">Change Admin Passcode (Optional)</label>
+                    <input type="password" id="as-new-pass" class="input" placeholder="Min 6 characters" />
+                  </div>
+                  <div class="form-group full">
+                    <label style="display:inline-flex; gap:8px; align-items:center; cursor:pointer; margin-bottom:6px;">
+                      <input type="checkbox" id="as-promo-enabled" /> <strong>Show Top Promotional Banner</strong>
+                    </label>
+                    <input type="text" id="as-promo-text" class="input" placeholder="Promotional announcement text" />
+                  </div>
+                  <div class="form-group full">
+                    <button type="submit" class="btn btn-primary btn-sm">Save Settings</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- TAB 4: CONTACT ENQUIRIES -->
+          <div id="tab-enquiries" class="admin-panel" style="display:none;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Name</th>
+                    <th>Contact</th>
+                    <th>Type</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-enquiries-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 5: SUPABASE & BACKUP -->
+          <div id="tab-sync" class="admin-panel" style="display:none;">
+            <div class="form-card">
+              <h3 style="font-size:1.4rem; margin-bottom:10px;">Supabase Integration &amp; Data Backup</h3>
+              <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">
+                By default, changes are stored immediately in your browser. To sync bookings and enquiries to your Supabase Postgres project (using <code>supabase/schema.sql</code>), enter your Project URL and Anon Key below.
+              </p>
+              <div id="supa-msg"></div>
+              <form id="admin-supa-form" style="margin-bottom:24px;">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="sb-url">Supabase Project URL</label>
+                    <input type="url" id="sb-url" class="input" placeholder="https://xxxx.supabase.co" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="sb-key">Supabase Anon Key</label>
+                    <input type="password" id="sb-key" class="input" placeholder="eyJ..." />
+                  </div>
+                  <div class="form-group full">
+                    <button type="submit" class="btn btn-primary btn-sm">Save Supabase Config</button>
+                  </div>
+                </div>
+              </form>
+
+              <hr style="border:none; border-top:1px solid var(--border); margin:24px 0;" />
+              <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                <button type="button" id="export-json-btn" class="btn btn-outline btn-sm">Export All Data (JSON)</button>
+                <button type="button" id="reset-seed-btn" class="btn btn-outline btn-sm" style="border-color:var(--danger); color:var(--danger);">Reset Menu to Official PDF Defaults</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const Store = window.MrSandwichStore;
+      const UI = window.MrSandwichUI;
+      const esc = Store.escapeHtml;
+
+      const loginBox = document.getElementById("admin-login-box");
+      const workspace = document.getElementById("admin-workspace");
+      const logoutBtn = document.getElementById("admin-logout-btn");
+
+      function refreshAuthView() {
+        const loggedIn = Store.isAdminLoggedIn();
+        loginBox.style.display = loggedIn ? "none" : "block";
+        workspace.style.display = loggedIn ? "block" : "none";
+        logoutBtn.style.display = loggedIn ? "inline-flex" : "none";
+        if (loggedIn) {
+          initAdminDashboard();
+        }
+      }
+
+      document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pass = document.getElementById("admin-pass-input").value;
+        if (Store.loginAdmin(pass)) {
+          document.getElementById("login-err").innerHTML = "";
+          refreshAuthView();
+        } else {
+          document.getElementById("login-err").innerHTML =
+            `<div class="alert alert-danger">Incorrect passcode. Please try again.</div>`;
+        }
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        Store.logoutAdmin();
+        refreshAuthView();
+      });
+
+      function initAdminDashboard() {
+        // Populate Category Dropdown
+        const catSel = document.getElementById("am-cat");
+        catSel.innerHTML = Store.getCategories()
+          .map((c) => `<option value="${esc(c)}">${esc(c)}</option>`)
+          .join("");
+
+        // Tabs
+        document.querySelectorAll("[data-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-tab]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const target = btn.getAttribute("data-tab");
+            document.querySelectorAll(".admin-panel").forEach((p) => (p.style.display = "none"));
+            document.getElementById("tab-" + target).style.display = "block";
+          });
+        });
+
+        renderAdminMenu();
+        renderBookings();
+        renderAvailabilityLists();
+        loadSettingsIntoForm();
+        renderEnquiries();
+
+        const sbCfg = Store.getSupabaseConfig();
+        document.getElementById("sb-url").value = sbCfg.url || "";
+        document.getElementById("sb-key").value = sbCfg.anonKey || "";
+      }
+
+      // Image upload -> resized JPEG data URL
+      document.getElementById("am-upload").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 720;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            document.getElementById("am-image").value = canvas.toDataURL("image/jpeg", 0.82);
+            UI.showToast("Photo processed & ready to save");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Menu Form Submit
+      document.getElementById("admin-menu-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const price2Val = document.getElementById("am-price2").value;
+        Store.saveMenuItem({
+          id: document.getElementById("am-id").value || undefined,
+          name: document.getElementById("am-name").value.trim(),
+          category: document.getElementById("am-cat").value,
+          subSection: document.getElementById("am-sub").value.trim(),
+          price: Number(document.getElementById("am-price").value),
+          secondaryPrice: price2Val ? Number(price2Val) : undefined,
+          priceLabel: document.getElementById("am-pricelabel").value.trim(),
+          image: document.getElementById("am-image").value.trim() || "assets/images/subs/sub-1.jpg",
+          description: document.getElementById("am-desc").value.trim(),
+          dietary: "Veg",
+          available: document.getElementById("am-avail").checked,
+          bestseller: document.getElementById("am-best").checked,
+        });
+        resetMenuForm();
+        renderAdminMenu();
+        UI.showToast("Menu item saved!");
+      });
+
+      function resetMenuForm() {
+        document.getElementById("admin-menu-form").reset();
+        document.getElementById("am-id").value = "";
+        document.getElementById("am-image").value = "assets/images/subs/sub-1.jpg";
+        document.getElementById("am-avail").checked = true;
+      }
+
+      document.getElementById("am-reset-form").addEventListener("click", resetMenuForm);
+      document.getElementById("admin-menu-search").addEventListener("input", renderAdminMenu);
+
+      function renderAdminMenu() {
+        const q = (document.getElementById("admin-menu-search").value || "").toLowerCase();
+        const items = Store.getMenu().filter((m) =>
+          `${m.name} ${m.category} ${m.subSection || ""}`.toLowerCase().includes(q)
+        );
+        document.getElementById("admin-menu-count").textContent = `${items.length} items`;
+
+        document.getElementById("admin-menu-tbody").innerHTML = items
+          .map(
+            (m) => `
+            <tr>
+              <td>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <img src="${esc(m.image)}" alt="" style="width:44px; height:44px; border-radius:8px; object-fit:cover;" />
+                  <div>
+                    <strong>${esc(m.name)}</strong>
+                    <div style="font-size:0.76rem; color:var(--text-muted);">${esc(m.subSection || "")}</div>
+                  </div>
+                </div>
+              </td>
+              <td>${esc(m.category)}</td>
+              <td><strong>₹${m.price}${m.secondaryPrice ? " / ₹" + m.secondaryPrice : ""}</strong></td>
+              <td>
+                <button type="button" class="btn btn-sm ${
+                  m.available === false ? "btn-outline" : "btn-primary"
+                }" data-toggle-avail="${esc(m.id)}">
+                  ${m.available === false ? "Unavailable" : "Available"}
+                </button>
+              </td>
+              <td>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" data-edit-item="${esc(m.id)}">Edit</button>
+                  <button type="button" class="btn btn-outline btn-sm" style="border-color:var(--danger); color:var(--danger);" data-del-item="${esc(m.id)}">Delete</button>
+                </div>
+              </td>
+            </tr>
+          `
+          )
+          .join("");
+
+        document.querySelectorAll("[data-toggle-avail]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const item = Store.getMenu().find((x) => x.id === b.getAttribute("data-toggle-avail"));
+            if (!item) return;
+            Store.saveMenuItem({ ...item, available: item.available === false });
+            renderAdminMenu();
+          })
+        );
+
+        document.querySelectorAll("[data-edit-item]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const item = Store.getMenu().find((x) => x.id === b.getAttribute("data-edit-item"));
+            if (!item) return;
+            document.getElementById("am-id").value = item.id;
+            document.getElementById("am-name").value = item.name;
+            document.getElementById("am-cat").value = item.category;
+            document.getElementById("am-sub").value = item.subSection || "";
+            document.getElementById("am-price").value = item.price;
+            document.getElementById("am-price2").value = item.secondaryPrice || "";
+            document.getElementById("am-pricelabel").value = item.priceLabel || "";
+            document.getElementById("am-image").value = item.image;
+            document.getElementById("am-desc").value = item.description || "";
+            document.getElementById("am-avail").checked = item.available !== false;
+            document.getElementById("am-best").checked = Boolean(item.bestseller);
+            window.scrollTo({ top: 180, behavior: "smooth" });
+          })
+        );
+
+        document.querySelectorAll("[data-del-item]").forEach((b) =>
+          b.addEventListener("click", () => {
+            if (confirm("Delete this menu item?")) {
+              Store.deleteMenuItem(b.getAttribute("data-del-item"));
+              renderAdminMenu();
+            }
+          })
+        );
+      }
+
+      // Bookings & Availability
+      function renderBookings() {
+        const list = Store.getReservations();
+        const tbody = document.getElementById("admin-bookings-tbody");
+        if (!list.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">No table reservations yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = list
+          .map((r) => {
+            const digits = String(r.mobileNumber || "").replace(/\D/g, "");
+            const waCust = `https://wa.me/${digits.length === 10 ? "91" + digits : digits}?text=${encodeURIComponent(
+              `Hello ${r.customerName}! Your table reservation (${r.bookingRef}) at Mr. Sandwich, Malviya Nagar for ${r.guests} guest(s) on ${r.bookingDate} at ${r.preferredTime} is CONFIRMED. See you soon!`
+            )}`;
+            return `
+              <tr>
+                <td><strong>${esc(r.bookingRef)}</strong></td>
+                <td>
+                  <strong>${esc(r.customerName)}</strong>
+                  <div style="font-size:0.78rem; color:var(--text-muted);">${esc(r.mobileNumber)}</div>
+                  ${r.specialRequests ? `<div style="font-size:0.76rem; color:var(--caramel-dark);">Note: ${esc(r.specialRequests)}</div>` : ""}
+                </td>
+                <td>${esc(r.bookingDate)}<br/><strong>${esc(r.preferredTime)}</strong></td>
+                <td>${esc(r.guests)}</td>
+                <td><strong style="text-transform:capitalize;">${esc(r.status)}</strong></td>
+                <td>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" data-bk-status="${esc(r.id)}:confirmed">Confirm</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-bk-status="${esc(r.id)}:cancelled">Cancel</button>
+                    <a href="${esc(waCust)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Notify Guest</a>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        tbody.querySelectorAll("[data-bk-status]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const [id, st] = btn.getAttribute("data-bk-status").split(":");
+            Store.updateReservationStatus(id, st);
+            renderBookings();
+          });
+        });
+      }
+
+      function renderAvailabilityLists() {
+        const s = Store.getSettings();
+        const dates = s.unavailableDates || [];
+        const slots = s.disabledSlots || [];
+
+        document.getElementById("unavail-dates-list").innerHTML = dates
+          .map(
+            (d) =>
+              `<button type="button" class="filter-pill" data-rm-date="${esc(d)}">${esc(d)} ✕</button>`
+          )
+          .join("");
+        document.getElementById("disabled-slots-list").innerHTML = slots
+          .map(
+            (sl) =>
+              `<button type="button" class="filter-pill" data-rm-slot="${esc(sl)}">${esc(sl)} ✕</button>`
+          )
+          .join("");
+
+        document.querySelectorAll("[data-rm-date]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const val = b.getAttribute("data-rm-date");
+            const cur = Store.getSettings().unavailableDates || [];
+            Store.updateSettings({ unavailableDates: cur.filter((x) => x !== val) });
+            renderAvailabilityLists();
+          })
+        );
+        document.querySelectorAll("[data-rm-slot]").forEach((b) =>
+          b.addEventListener("click", () => {
+            const val = b.getAttribute("data-rm-slot");
+            const cur = Store.getSettings().disabledSlots || [];
+            Store.updateSettings({ disabledSlots: cur.filter((x) => x !== val) });
+            renderAvailabilityLists();
+          })
+        );
+      }
+
+      document.getElementById("add-unavail-date").addEventListener("click", () => {
+        const val = document.getElementById("avail-date-input").value;
+        if (!val) return;
+        const cur = Store.getSettings().unavailableDates || [];
+        if (!cur.includes(val)) {
+          Store.updateSettings({ unavailableDates: [...cur, val] });
+          renderAvailabilityLists();
+        }
+      });
+
+      document.getElementById("add-disabled-slot").addEventListener("click", () => {
+        const val = document.getElementById("avail-slot-input").value.trim();
+        if (!val) return;
+        const cur = Store.getSettings().disabledSlots || [];
+        if (!cur.includes(val)) {
+          Store.updateSettings({ disabledSlots: [...cur, val] });
+          document.getElementById("avail-slot-input").value = "";
+          renderAvailabilityLists();
+        }
+      });
+
+      // Settings Form
+      function loadSettingsIntoForm() {
+        const s = Store.getSettings();
+        document.getElementById("as-address").value = s.address;
+        document.getElementById("as-phone").value = s.phone;
+        document.getElementById("as-email").value = s.email;
+        document.getElementById("as-hours-text").value = s.openingHoursText;
+        document.getElementById("as-open-hr").value = s.openHour24;
+        document.getElementById("as-close-hr").value = s.closeHour24;
+        document.getElementById("as-promo-enabled").checked = Boolean(
+          s.promoBanner && s.promoBanner.enabled
+        );
+        document.getElementById("as-promo-text").value =
+          (s.promoBanner && s.promoBanner.text) || "";
+      }
+
+      document.getElementById("admin-settings-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const phone = document.getElementById("as-phone").value.replace(/\D/g, "").slice(-10);
+        const hoursText = document.getElementById("as-hours-text").value.trim();
+        const cur = Store.getSettings();
+        Store.updateSettings({
+          address: document.getElementById("as-address").value.trim(),
+          phone,
+          whatsappNumber: "91" + phone,
+          displayPhone: "+91 " + phone.slice(0, 5) + " " + phone.slice(5),
+          email: document.getElementById("as-email").value.trim(),
+          openingHoursText: hoursText,
+          openingHoursDetail: "Open Daily: " + hoursText,
+          openHour24: Number(document.getElementById("as-open-hr").value),
+          closeHour24: Number(document.getElementById("as-close-hr").value),
+          promoBanner: {
+            ...cur.promoBanner,
+            enabled: document.getElementById("as-promo-enabled").checked,
+            text: document.getElementById("as-promo-text").value.trim(),
+          },
+        });
+        const newPass = document.getElementById("as-new-pass").value;
+        if (newPass) {
+          Store.setAdminPasscode(newPass);
+          document.getElementById("as-new-pass").value = "";
+        }
+        document.getElementById("settings-saved-msg").innerHTML =
+          `<div class="alert alert-success">Settings updated across the website!</div>`;
+      });
+
+      // Enquiries
+      function renderEnquiries() {
+        const list = Store.getEnquiries();
+        const tbody = document.getElementById("admin-enquiries-tbody");
+        if (!list.length) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">No contact enquiries yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = list
+          .map(
+            (q) => `
+            <tr>
+              <td>${esc(new Date(q.createdAt).toLocaleDateString())}</td>
+              <td><strong>${esc(q.name)}</strong></td>
+              <td>${esc(q.phone)}<br/><span style="font-size:0.78rem; color:var(--text-muted);">${esc(q.email || "")}</span></td>
+              <td>${esc(q.subject)}</td>
+              <td>${esc(q.message)}</td>
+            </tr>
+          `
+          )
+          .join("");
+      }
+
+      // Supabase & Backup
+      document.getElementById("admin-supa-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        Store.setSupabaseConfig({
+          url: document.getElementById("sb-url").value,
+          anonKey: document.getElementById("sb-key").value,
+        });
+        document.getElementById("supa-msg").innerHTML =
+          `<div class="alert alert-success">Supabase configuration saved.</div>`;
+      });
+
+      document.getElementById("export-json-btn").addEventListener("click", () => {
+        const blob = new Blob([Store.exportAllJson()], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "mr-sandwich-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("reset-seed-btn").addEventListener("click", () => {
+        if (confirm("Reset menu items and settings back to the official PDF defaults?")) {
+          Store.resetToSeed();
+          initAdminDashboard();
+          UI.showToast("Reset to official menu defaults");
+        }
+      });
+
+      refreshAuthView();
+    });
+  </script>
+</body>
+</html>

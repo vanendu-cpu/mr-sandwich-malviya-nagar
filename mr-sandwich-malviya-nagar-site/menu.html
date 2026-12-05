@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Menu &amp; Prices | Mr. Sandwich – Malviya Nagar, Jaipur</title>
+  <meta name="description" content="Explore the official Mr. Sandwich Malviya Nagar menu with exact ₹ prices: Multigrain Sub Sandwiches, Cheese Burst Subs, Burgers, Momos, Pizzas, Mango Mastani, Cold Coffee, Boba Shakes, Waffles &amp; Combos." />
+  <meta property="og:title" content="Digital Menu | Mr. Sandwich – Malviya Nagar, Jaipur" />
+  <meta property="og:description" content="Browse 100% vegetarian subs, burgers, pizzas, momos, Mango Mastani, cold coffees, boba shakes &amp; combos with real ₹ prices." />
+  <meta property="og:image" content="assets/images/subs/sub-8.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:18px;">
+        <div>
+          <span class="eyebrow" style="color:#E7BA8D;">Official Café Menu</span>
+          <h1>Freshly Crafted Every Day</h1>
+          <p>
+            100% pure vegetarian menu featuring our multigrain subs, snacks, cold coffees, Mango Mastani, boba shakes, desserts &amp; value combos.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="assets/menu/mr-sandwich-official-menu.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">
+            Download Menu PDF
+          </a>
+          <a href="book-table.html" class="btn btn-caramel btn-sm">Book a Table</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-cream" style="padding-top:40px;">
+      <div class="container">
+        <!-- Search & Category Filter Panel -->
+        <div class="menu-controls">
+          <div class="menu-search-row">
+            <div class="search-input-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="menu-search-input" class="input" placeholder="Search sandwiches, Mango Mastani, momos, cold coffee, paneer..." aria-label="Search menu items" />
+            </div>
+            <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.86rem; font-weight:600; cursor:pointer; padding:10px 14px; background:var(--cream); border-radius:999px; border:1px solid var(--border-strong);">
+              <input type="checkbox" id="menu-bestseller-only" />
+              <span>Bestsellers Only</span>
+            </label>
+          </div>
+
+          <div class="filter-pills" id="category-filter-pills" role="tablist" aria-label="Menu Categories"></div>
+          <div class="filter-pills" id="subsection-filter-pills" style="margin-top:10px; display:none;"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
+          <div id="menu-result-count" style="font-size:0.9rem; font-weight:600; color:var(--text-muted);"></div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">
+            Add extra cheese on Burgers @ ₹20 • Extra Pizza Topping @ ₹20
+          </div>
+        </div>
+
+        <div class="product-grid" id="menu-items-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const Store = window.MrSandwichStore;
+      const UI = window.MrSandwichUI;
+      const esc = Store.escapeHtml;
+
+      const allCategories = ["All", ...Store.getCategories()];
+      const params = new URLSearchParams(window.location.search);
+      const urlCat = params.get("category");
+
+      let activeCategory = allCategories.includes(urlCat) ? urlCat : "All";
+      let activeSubSection = "All";
+      let searchQuery = "";
+      let bestsellerOnly = false;
+
+      const catWrap = document.getElementById("category-filter-pills");
+      const subWrap = document.getElementById("subsection-filter-pills");
+      const searchInput = document.getElementById("menu-search-input");
+      const bestCheckbox = document.getElementById("menu-bestseller-only");
+      const grid = document.getElementById("menu-items-grid");
+      const countEl = document.getElementById("menu-result-count");
+
+      function renderCategoryPills() {
+        catWrap.innerHTML = allCategories
+          .map(
+            (cat) => `
+            <button type="button" class="filter-pill ${
+              activeCategory === cat ? "active" : ""
+            }" data-cat="${esc(cat)}">${esc(cat)}</button>
+          `
+          )
+          .join("");
+
+        catWrap.querySelectorAll("[data-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-cat");
+            activeSubSection = "All";
+            renderCategoryPills();
+            renderSubSectionPills();
+            renderMenuGrid();
+          });
+        });
+      }
+
+      function renderSubSectionPills() {
+        const menu = Store.getMenu();
+        if (activeCategory === "All") {
+          subWrap.style.display = "none";
+          subWrap.innerHTML = "";
+          return;
+        }
+        const subs = [
+          ...new Set(
+            menu
+              .filter((m) => m.category === activeCategory && m.subSection)
+              .map((m) => m.subSection)
+          ),
+        ];
+        if (subs.length <= 1) {
+          subWrap.style.display = "none";
+          subWrap.innerHTML = "";
+          return;
+        }
+        subWrap.style.display = "flex";
+        subWrap.innerHTML = ["All", ...subs]
+          .map(
+            (s) => `
+            <button type="button" class="filter-pill ${
+              activeSubSection === s ? "active" : ""
+            }" style="font-size:0.78rem; padding:6px 13px;" data-sub="${esc(s)}">${esc(s)}</button>
+          `
+          )
+          .join("");
+
+        subWrap.querySelectorAll("[data-sub]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeSubSection = btn.getAttribute("data-sub");
+            renderSubSectionPills();
+            renderMenuGrid();
+          });
+        });
+      }
+
+      function renderMenuGrid() {
+        const menu = Store.getMenu();
+        const q = searchQuery.trim().toLowerCase();
+
+        const filtered = menu.filter((item) => {
+          if (activeCategory !== "All" && item.category !== activeCategory) return false;
+          if (activeSubSection !== "All" && item.subSection !== activeSubSection)
+            return false;
+          if (bestsellerOnly && !item.bestseller) return false;
+          if (q) {
+            const hay = `${item.name} ${item.description} ${item.category} ${
+              item.subSection || ""
+            }`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        countEl.textContent = `Showing ${filtered.length} ${
+          filtered.length === 1 ? "item" : "items"
+        }${activeCategory !== "All" ? ` in ${activeCategory}` : ""}`;
+
+        if (!filtered.length) {
+          grid.innerHTML = `
+            <div style="grid-column:1/-1; text-align:center; padding:48px 20px; background:var(--white); border-radius:16px; border:1px solid var(--border);">
+              <h3 style="margin-bottom:8px;">No matching dishes found</h3>
+              <p style="color:var(--text-muted); margin-bottom:18px;">Try clearing your search or selecting another category.</p>
+              <button type="button" class="btn btn-primary btn-sm" id="reset-menu-filters">Show All Menu Items</button>
+            </div>
+          `;
+          document
+            .getElementById("reset-menu-filters")
+            .addEventListener("click", () => {
+              activeCategory = "All";
+              activeSubSection = "All";
+              searchQuery = "";
+              bestsellerOnly = false;
+              searchInput.value = "";
+              bestCheckbox.checked = false;
+              renderCategoryPills();
+              renderSubSectionPills();
+              renderMenuGrid();
+            });
+          return;
+        }
+
+        grid.innerHTML = filtered.map((item) => UI.renderProductCard(item)).join("");
+        UI.bindProductGridEvents(grid);
+      }
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderMenuGrid();
+      });
+
+      bestCheckbox.addEventListener("change", (e) => {
+        bestsellerOnly = e.target.checked;
+        renderMenuGrid();
+      });
+
+      renderCategoryPills();
+      renderSubSectionPills();
+      renderMenuGrid();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Table | Mr. Sandwich – Malviya Nagar, Jaipur</title>
+  <meta name="description" content="Reserve your table online at Mr. Sandwich, Malviya Nagar, Jaipur. Choose your preferred date, conditional timing slot (11 AM – 11 PM), and party size." />
+  <meta property="og:title" content="Book a Table | Mr. Sandwich – Malviya Nagar, Jaipur" />
+  <meta property="og:description" content="Online table reservations for Mr. Sandwich Café near Satkar Shopping Centre, Malviya Nagar, Jaipur." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" style="color:#E7BA8D;">Table Reservations</span>
+        <h1>Reserve Your Table</h1>
+        <p>
+          Planning a meetup, birthday treat, or casual lunch at Mr. Sandwich, Malviya Nagar Jaipur (A franchisee of Mr Sandwich- Pune)? Choose your date and time below — open daily from 11:00 AM to 11:00 PM (timing 10 AM to 10 PM from 01-Dec to 31-Jan).
+        </p>
+      </div>
+    </section>
+
+    <section class="section bg-cream" style="padding-top:44px;">
+      <div class="container visit-grid">
+        <!-- Reservation Form Card -->
+        <div class="form-card" id="booking-form-card">
+          <h2 style="font-size:1.75rem; margin-bottom:6px;">Online Table Booking</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin:0 0 20px;">
+            Reservations are subject to confirmation by our café team. Unavailable or past time slots are automatically disabled.
+          </p>
+
+          <div id="booking-feedback"></div>
+
+          <form id="table-booking-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="bk-name" class="form-label">Customer Name *</label>
+                <input type="text" id="bk-name" class="input" required placeholder="Your full name" />
+                <span class="form-error" id="err-name"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="bk-mobile" class="form-label">Mobile Number *</label>
+                <input type="tel" id="bk-mobile" class="input" required placeholder="10-digit WhatsApp / mobile" maxlength="15" />
+                <span class="form-error" id="err-mobile"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="bk-email" class="form-label">Email (Optional)</label>
+                <input type="email" id="bk-email" class="input" placeholder="you@example.com" />
+                <span class="form-error" id="err-email"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="bk-guests" class="form-label">Number of Guests *</label>
+                <select id="bk-guests" class="select" required>
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5 Guests</option>
+                  <option value="6">6 Guests</option>
+                  <option value="8">8 Guests</option>
+                  <option value="10">10+ Guests (Group Table)</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="bk-date" class="form-label">Booking Date *</label>
+                <input type="date" id="bk-date" class="input" required />
+                <span class="form-error" id="err-date"></span>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label">Preferred Time Slot *</label>
+                <input type="hidden" id="bk-time" value="" />
+                <div class="time-slots-grid" id="time-slots-grid"></div>
+                <span class="form-hint" id="slots-hint">Showing available café hours (11:00 AM – 10:15 PM seating).</span>
+                <span class="form-error" id="err-time"></span>
+              </div>
+
+              <div class="form-group full">
+                <label for="bk-notes" class="form-label">Special Requests (Optional)</label>
+                <textarea id="bk-notes" class="textarea" rows="3" placeholder="Corner table, birthday celebration, group seating, etc."></textarea>
+              </div>
+
+              <div class="form-group full">
+                <div class="alert alert-info" style="margin-bottom:4px; font-size:0.84rem;">
+                  <strong>Note:</strong> All reservations are subject to confirmation. Once submitted, you can send the booking summary directly to our WhatsApp desk (<strong>+91 94686 96854</strong>) for instant confirmation.
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <button type="submit" class="btn btn-primary" style="width:100%;">Book Now</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Side Info & Confirmation Summary -->
+        <div style="display:flex; flex-direction:column; gap:24px;">
+          <div class="visit-card" style="height:auto;">
+            <div>
+              <span class="eyebrow">Instant Assistance</span>
+              <h3 style="font-size:1.5rem; margin-bottom:10px;">Café Seating &amp; Hours</h3>
+              <p style="font-size:0.92rem; color:var(--text-muted); margin:0 0 18px;">
+                We welcome walk-ins and reserved tables throughout the day. For groups of 8+ guests, reserving ahead ensures we prepare your seating cleanly.
+              </p>
+              <div class="info-list" style="margin:0 0 22px;">
+                <div class="info-row">
+                  <div class="info-icon">🕒</div>
+                  <div>
+                    <strong>Opening Hours</strong>
+                    <div id="bk-hours" style="font-size:0.9rem; color:var(--text-muted);">Open Daily: 11:00 AM to 11:00 PM (timing 10 AM to 10 PM from 01-Dec to 31-Jan)</div>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <div class="info-icon">📍</div>
+                  <div>
+                    <strong>Location</strong>
+                    <div id="bk-address" style="font-size:0.9rem; color:var(--text-muted);">Shop No-5, Ground Floor, A-420, Near Satkar Shopping Centre, Malviya Nagar, Jaipur 302017</div>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <div class="info-icon">📞</div>
+                  <div>
+                    <strong>Reservation Desk</strong>
+                    <div style="font-size:0.9rem;"><a id="bk-phone-link" href="tel:+919468696854" style="color:var(--coffee); font-weight:600;">+91 94686 96854</a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a id="bk-wa-direct" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Quick WhatsApp Chat</a>
+              <a href="menu.html" class="btn btn-outline btn-sm">Preview Menu</a>
+            </div>
+          </div>
+
+          <div style="border-radius:var(--radius-lg); overflow:hidden; border:1px solid var(--border); box-shadow:var(--shadow-sm);">
+            <img src="assets/images/cafe/cafe-platter-coffee.jpg" alt="Mr. Sandwich sandwiches and coffee" style="width:100%; aspect-ratio:16/10; object-fit:cover;" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const Store = window.MrSandwichStore;
+      const esc = Store.escapeHtml;
+      const settings = Store.getSettings();
+
+      document.getElementById("bk-hours").textContent = settings.openingHoursDetail;
+      document.getElementById("bk-address").textContent = settings.address;
+      const phLink = document.getElementById("bk-phone-link");
+      phLink.textContent = settings.displayPhone;
+      phLink.href = "tel:+91" + settings.phone;
+      document.getElementById("bk-wa-direct").href = Store.buildWhatsAppUrl(
+        "Hi Mr. Sandwich Malviya Nagar! I'd like to enquire about table availability."
+      );
+
+      const dateInput = document.getElementById("bk-date");
+      const todayIso = Store.getTodayIso();
+      dateInput.min = todayIso;
+      dateInput.value = todayIso;
+
+      const timeHidden = document.getElementById("bk-time");
+      const slotsGrid = document.getElementById("time-slots-grid");
+      const slotsHint = document.getElementById("slots-hint");
+
+      function renderSlotsForSelectedDate() {
+        const dateVal = dateInput.value;
+        const result = Store.getTimeSlotsForDate(dateVal);
+        timeHidden.value = "";
+
+        if (result.dateUnavailable) {
+          slotsGrid.innerHTML = `<div class="alert alert-danger" style="grid-column:1/-1; margin:0;">Reservations are closed on this selected date. Please choose another date.</div>`;
+          slotsHint.textContent = "Selected date is marked unavailable by the café.";
+          return;
+        }
+
+        const anyAvailable = result.slots.some((s) => s.available);
+        if (!anyAvailable) {
+          slotsGrid.innerHTML = `<div class="alert alert-info" style="grid-column:1/-1; margin:0;">No remaining reservation slots today. Please select tomorrow's date!</div>`;
+          slotsHint.textContent = `Café hours: ${settings.openingHoursText}`;
+          return;
+        }
+
+        slotsHint.textContent = `Available seating times within ${settings.openingHoursText}.`;
+        slotsGrid.innerHTML = result.slots
+          .map(
+            (slot) => `
+            <button type="button" class="slot-btn" data-slot="${esc(slot.label)}" ${
+              slot.available ? "" : "disabled"
+            } title="${esc(slot.reason || "Available")}">
+              ${esc(slot.label)}
+            </button>
+          `
+          )
+          .join("");
+
+        slotsGrid.querySelectorAll(".slot-btn:not(:disabled)").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            slotsGrid
+              .querySelectorAll(".slot-btn")
+              .forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            timeHidden.value = btn.getAttribute("data-slot");
+            document.getElementById("err-time").textContent = "";
+          });
+        });
+      }
+
+      dateInput.addEventListener("change", renderSlotsForSelectedDate);
+      renderSlotsForSelectedDate();
+
+      const form = document.getElementById("table-booking-form");
+      const feedback = document.getElementById("booking-feedback");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        ["err-name", "err-mobile", "err-email", "err-date", "err-time"].forEach(
+          (id) => (document.getElementById(id).textContent = "")
+        );
+
+        const name = document.getElementById("bk-name").value.trim();
+        const mobileRaw = document.getElementById("bk-mobile").value.trim();
+        const mobileDigits = mobileRaw.replace(/\D/g, "");
+        const email = document.getElementById("bk-email").value.trim();
+        const guests = document.getElementById("bk-guests").value;
+        const bookingDate = dateInput.value;
+        const preferredTime = timeHidden.value;
+        const specialRequests = document.getElementById("bk-notes").value.trim();
+
+        let valid = true;
+        if (name.length < 2) {
+          document.getElementById("err-name").textContent = "Please enter your name.";
+          valid = false;
+        }
+        if (mobileDigits.length < 10) {
+          document.getElementById("err-mobile").textContent =
+            "Please enter a valid 10-digit mobile number.";
+          valid = false;
+        }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          document.getElementById("err-email").textContent =
+            "Please enter a valid email address.";
+          valid = false;
+        }
+        const dateCheck = Store.getTimeSlotsForDate(bookingDate);
+        if (!bookingDate || bookingDate < todayIso || dateCheck.dateUnavailable) {
+          document.getElementById("err-date").textContent =
+            "Please choose an available booking date.";
+          valid = false;
+        }
+        if (!preferredTime) {
+          document.getElementById("err-time").textContent =
+            "Please select an available time slot.";
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        const record = await Store.createReservation({
+          customerName: name,
+          mobileNumber: mobileRaw,
+          email,
+          bookingDate,
+          preferredTime,
+          guests,
+          specialRequests,
+        });
+
+        const waMsg = `Hello Mr. Sandwich (Malviya Nagar, Jaipur)!\nI have submitted a table reservation request:\n\n*Ref:* ${record.bookingRef}\n*Name:* ${record.customerName}\n*Mobile:* ${record.mobileNumber}\n*Date:* ${record.bookingDate}\n*Time:* ${record.preferredTime}\n*Guests:* ${record.guests}${
+          record.specialRequests ? `\n*Requests:* ${record.specialRequests}` : ""
+        }\n\nPlease confirm my table. Thank you!`;
+
+        const waConfirmUrl = Store.buildWhatsAppUrl(waMsg);
+
+        feedback.innerHTML = `
+          <div class="alert alert-success">
+            <h3 style="font-size:1.22rem; color:#0F5132; margin-bottom:6px;">Reservation Request Received (Pending Confirmation)</h3>
+            <p style="margin:0 0 10px;">
+              Thank you, <strong>${esc(record.customerName)}</strong>! Your reference is <strong>${esc(
+          record.bookingRef
+        )}</strong> for <strong>${esc(record.guests)} guest(s)</strong> on <strong>${esc(
+          record.bookingDate
+        )}</strong> at <strong>${esc(record.preferredTime)}</strong>.
+            </p>
+            <p style="margin:0 0 14px; font-size:0.84rem;">
+              Note: Reservations are subject to confirmation. Click below to notify our café desk directly on WhatsApp for quick confirmation.
+            </p>
+            <a href="${esc(
+              waConfirmUrl
+            )}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+              Send Reservation on WhatsApp
+            </a>
+          </div>
+        `;
+
+        form.reset();
+        dateInput.value = todayIso;
+        renderSlotsForSelectedDate();
+        feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Gallery | Mr. Sandwich – Malviya Nagar, Jaipur</title>
+  <meta name="description" content="Explore photographs of Mr. Sandwich's freshly grilled multigrain sub sandwiches, Mango Mastani, Crunch Cold Coffee, Boba shakes, desserts and café vibe in Malviya Nagar, Jaipur." />
+  <meta property="og:title" content="Gallery | Mr. Sandwich – Malviya Nagar, Jaipur" />
+  <meta property="og:description" content="See our multigrain subs, beverages, signature spreads and café ambience." />
+  <meta property="og:image" content="assets/images/subs/sub-5.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow" style="color:#E7BA8D;">Visual Showcase</span>
+        <h1>Gallery of Flavours &amp; Moments</h1>
+        <p>
+          Browse our authentic multigrain sub sandwiches, signature Mastanis, cold coffees, and café spreads. Click any photograph to enlarge.
+        </p>
+      </div>
+    </section>
+
+    <section class="section bg-cream" style="padding-top:42px;">
+      <div class="container">
+        <div class="filter-pills" id="gallery-filter-pills" style="margin-bottom:28px;"></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const Store = window.MrSandwichStore;
+      const UI = window.MrSandwichUI;
+      const esc = Store.escapeHtml;
+
+      const cats = [
+        "All",
+        "Food & Sandwiches",
+        "Coffee & Beverages",
+        "Signature Products",
+        "Café Interiors",
+        "Café Ambience",
+      ];
+      let activeCat = "All";
+
+      const pillsWrap = document.getElementById("gallery-filter-pills");
+      const grid = document.getElementById("gallery-grid");
+
+      function renderPills() {
+        pillsWrap.innerHTML = cats
+          .map(
+            (c) => `
+            <button type="button" class="filter-pill ${
+              activeCat === c ? "active" : ""
+            }" data-gcat="${esc(c)}">${esc(c)}</button>
+          `
+          )
+          .join("");
+        pillsWrap.querySelectorAll("[data-gcat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCat = btn.getAttribute("data-gcat");
+            renderPills();
+            renderGallery();
+          });
+        });
+      }
+
+      function renderGallery() {
+        const items = Store.getGallery().filter(
+          (g) => activeCat === "All" || g.category === activeCat
+        );
+        grid.innerHTML = items
+          .map(
+            (g, idx) => `
+            <div class="gallery-item" data-lb-idx="${idx}" tabindex="0" role="button" aria-label="Enlarge ${esc(g.title)}">
+              <img src="${esc(g.image)}" alt="${esc(g.title)}" loading="lazy" />
+              <div class="gallery-overlay">
+                <strong style="font-size:0.95rem;">${esc(g.title)}</strong>
+                <span style="font-size:0.78rem; color:#E7D8C7;">${esc(g.category)}</span>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+        grid.querySelectorAll("[data-lb-idx]").forEach((el) => {
+          const openFn = () =>
+            UI.openLightbox(items, Number(el.getAttribute("data-lb-idx")));
+          el.addEventListener("click", openFn);
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openFn();
+            }
+          });
+        });
+      }
+
+      renderPills();
+      renderGallery();
+    });
+  </script>
+</body>
+</html>
